@@ -1,0 +1,50 @@
+{
+  "title": "Convergent Wisdom: A Computational Analysis of Ethical Guidance Across Eastern and Western Philosophical Traditions",
+  "method": {
+    "embedding_model": "all-MiniLM-L6-v2 (384-dim, sentence-transformers)",
+    "similarity_metric": "Cosine similarity on normalized embeddings",
+    "clustering": "K-Means with 12 clusters on Gita question embeddings",
+    "dimensionality_reduction": "UMAP",
+    "significance_testing": "Welch's t-test with Cohen's d effect size"
+  },
+  "data": {
+    "gita_qa_pairs": 12902,
+    "western_sentences": 333131,
+    "western_schools": 13,
+    "western_authors": 36,
+    "themes_discovered": 12
+  },
+  "key_findings": {
+    "most_aligned_school": "german_idealism",
+    "most_aligned_score": 0.5845654606819153,
+    "least_aligned_school": "communism",
+    "least_aligned_score": 0.4736245572566986,
+    "school_ranking": [
+      "german_idealism",
+      "rationalism",
+      "empiricism",
+      "phenomenology",
+      "plato",
+      "nietzsche",
+      "feminism",
+      "aristotle",
+      "continental",
+      "stoicism",
+      "analytic",
+      "capitalism",
+      "communism"
+    ],
+    "most_aligned_author": "Plato",
+    "most_aligned_author_score": 0.5674302577972412
+  },
+  "outputs": [
+    "convergence_heatmap.png",
+    "radar_alignment.png",
+    "embedding_space.png",
+    "author_alignment.png",
+    "school_alignment_ranking.csv",
+    "author_alignment_ranking.csv",
+    "convergent_pairs.csv",
+    "significance_tests.csv"
+  ]
+}
