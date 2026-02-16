@@ -1,152 +1,104 @@
-# Philosophical Guide - AI Wisdom System
+# Convergent Wisdom: Cross-Tradition Philosophical Alignment Analysis
 
-An AI-powered philosophical guide that provides wisdom from the Bhagavad Gita, Stoicism, and Eastern philosophy. Features RAG (Retrieval-Augmented Generation) for grounded responses and real-time streaming conversations.
+A computational analysis exploring whether Eastern and Western philosophical traditions converge on the same answers to life's fundamental questions. Uses semantic embeddings to measure alignment between 12,902 Bhagavad Gita Q&A pairs and 333,131 sentences from 13 Western philosophical schools.
 
-## Quick Start (RAG System - Recommended)
+## Key Findings
 
-```bash
-# Step 1: Build the vector database (one-time)
-cd "/Users/mahii_si_raj/Desktop/Philosophical Text"
-python scripts/build_vector_db.py
+| Rank | Western School | Alignment Score |
+|------|---------------|-----------------|
+| 1 | German Idealism | 0.5846 |
+| 2 | Rationalism | 0.5821 |
+| 3 | Empiricism | 0.5746 |
+| 4 | Phenomenology | 0.5687 |
+| 5 | Plato | 0.5674 |
+| 6 | Nietzsche | 0.5667 |
+| ... | ... | ... |
+| 12 | Capitalism | 0.4758 |
+| 13 | Communism | 0.4736 |
 
-# Step 2: Start the RAG chat
-python scripts/rag_chat.py
-```
+**Top aligned authors:** Plato (0.567), Hegel (0.567), Nietzsche (0.567), Hume (0.564), Malebranche (0.561)
 
-That's it! No training required - the system uses your philosophical data directly.
+All differences are statistically significant (p < 0.001, Welch's t-test).
+
+## Method
+
+1. Embed 12,902 Gita answers and 333K Western philosophy sentences using `all-MiniLM-L6-v2` (384-dim sentence embeddings)
+2. Cluster Gita questions into 12 life themes via K-Means (duty, suffering, purpose, relationships, etc.)
+3. For each Gita answer, compute max cosine similarity against each Western school
+4. Aggregate by theme and school to produce a convergence heatmap
+5. Statistical validation with Welch's t-test and Cohen's d effect sizes
 
 ## Directory Structure
 
 ```
-Philosophical Text/
 ├── data/
 │   ├── raw/
-│   │   ├── gita_qa/              # 18 chapters of Q&A (~12,000 pairs)
-│   │   ├── philosophy_corpus/    # Classical philosophy texts (Plato, etc.)
-│   │   └── political_thought/    # Political philosophy corpus
+│   │   ├── gita_qa/                  # 18 chapters of Bhagavad Gita Q&A (~12,902 pairs)
+│   │   ├── philosophy_corpus/        # Western philosophy sentences (36 authors, 13 schools)
+│   │   └── political_thought/        # Political philosophy corpus
 │   └── processed/
-│       ├── train.jsonl           # Training data (for fine-tuning)
-│       └── valid.jsonl           # Validation data
-│
-├── models/
-│   ├── base_quantized/           # 4-bit quantized DeepSeek model
-│   ├── adapters/                 # Fine-tuned LoRA adapters (optional)
-│   └── personaplex/              # PersonaPlex model (optional)
-│
-├── vector_db/                    # ChromaDB vector database
-│   └── philosophical_guide/      # Embedded philosophical texts
-│
-├── configs/
-│   ├── lora_config.yaml
-│   └── training_config.yaml
+│       ├── train.jsonl               # Training data (for fine-tuning)
+│       └── valid.jsonl               # Validation data
 │
 ├── notebooks/
-│   └── finetune_deepseek_m4.ipynb  # Fine-tuning notebook
+│   └── cross_tradition_alignment.ipynb   # Full analysis pipeline (reproducible)
 │
-└── scripts/
-    ├── build_vector_db.py        # Build vector database
-    ├── rag_chat.py               # RAG-powered chat (RECOMMENDED)
-    └── chat_with_model.py        # Direct model chat
+├── research/
+│   └── cross_tradition/
+│       ├── convergence_heatmap.png       # Themes × Schools heatmap
+│       ├── radar_alignment.png           # Radar chart of top 6 schools
+│       ├── embedding_space.png           # UMAP projection of embedding space
+│       ├── author_alignment.png          # Top 15 authors bar chart
+│       ├── school_alignment_ranking.csv  # School rankings
+│       ├── author_alignment_ranking.csv  # Author rankings
+│       ├── convergent_pairs.csv          # Top East-West convergent quote pairs
+│       ├── significance_tests.csv        # Statistical significance results
+│       ├── embeddings/                   # Cached embedding vectors (.npy)
+│       └── research_summary.json         # Machine-readable summary of findings
+│
+└── README.md
 ```
 
-## Two Approaches
+## Reproducing the Analysis
 
-### 1. RAG System (Recommended)
-Uses vector database + reasoning model. Works immediately, no training needed.
+### Requirements
+
+- Python 3.10+
+- Apple Silicon Mac recommended (MLX acceleration) but not required
+
+### Setup
 
 ```bash
-# Build vector DB (first time only)
-python scripts/build_vector_db.py
-
-# Chat with RAG
-python scripts/rag_chat.py
-
-# Options
-python scripts/rag_chat.py --model deepseek-base  # Use base model
-python scripts/rag_chat.py --model personaplex    # Use PersonaPlex
-python scripts/rag_chat.py -k 6                   # Retrieve 6 documents
-python scripts/rag_chat.py -t 0.5                 # Lower temperature
+pip install sentence-transformers scikit-learn matplotlib seaborn pandas numpy tqdm umap-learn scipy
 ```
 
-### 2. Fine-tuned Model (Advanced)
-Train the model on your data. Takes hours but can improve style.
+### Run
+
+Open and run the notebook end-to-end:
 
 ```bash
-# Continue fine-tuning
-jupyter notebook notebooks/finetune_deepseek_m4.ipynb
-
-# Chat with fine-tuned model
-python scripts/chat_with_model.py
+jupyter notebook notebooks/cross_tradition_alignment.ipynb
 ```
 
-## RAG Chat Commands
-
-During interactive chat:
-- `quit` / `exit` - End conversation
-- `clear` - Clear conversation history
-- `sources` - Show retrieved documents for last query
-
-## Model Options
-
-| Model | Description | Use Case |
-|-------|-------------|----------|
-| `deepseek` | DeepSeek with fine-tuned adapters | Best if adapters trained well |
-| `deepseek-base` | DeepSeek base model | RAG-only, no fine-tuning |
-| `personaplex` | NVIDIA PersonaPlex-7B | Good for persona consistency |
-
-## Architecture
-
-```
-User Question
-     │
-     ▼
-┌─────────────────┐
-│ Vector Database │ ← Your 12,000+ Q&A pairs embedded
-│   (ChromaDB)    │
-└────────┬────────┘
-         │ Top-K relevant passages
-         ▼
-┌─────────────────┐
-│ Reasoning Model │ ← DeepSeek/PersonaPlex
-│  (MLX/Metal)    │
-└────────┬────────┘
-         │ Streaming response
-         ▼
-    User sees answer in real-time
-```
-
-## Hardware Requirements
-
-- Apple Silicon Mac (M1/M2/M3/M4)
-- 16GB+ unified memory
-- ~15GB disk space (models + vector DB)
-
-## Performance
-
-- Vector DB build: ~2-3 minutes
-- Model load: ~30 seconds
-- Response generation: Real-time streaming (~10-20 tokens/sec)
-- Memory usage: ~6-8GB
-
-## Troubleshooting
-
-**"Vector database not found"**
-```bash
-python scripts/build_vector_db.py
-```
-
-**"Model not found"**
-```bash
-# The model should already be at models/base_quantized/
-# If not, the notebook will download it
-```
-
-**Garbled output (Ġ characters)**
-- This is a tokenizer issue - the scripts have fixes built in
-- Try `--model deepseek-base` for cleaner output
+Embedding generation (~5 min on first run) is cached to `research/cross_tradition/embeddings/`. Subsequent runs load from cache.
 
 ## Data Sources
 
-- **Bhagavad Gita Q&A**: 18 chapters of wisdom applied to modern life
-- **Philosophy Corpus**: Classical texts from Plato and other philosophers
-- **Political Thought**: Additional philosophical perspectives
+- **Bhagavad Gita Q&A**: 18 chapters of wisdom applied to modern life questions (12,902 pairs)
+- **Western Philosophy Corpus**: 333,131 sentences from 36 authors across 13 schools — Plato, Aristotle, Kant, Hegel, Nietzsche, Hume, Spinoza, Marx, Beauvoir, Foucault, Wittgenstein, and others
+- **Political Thought**: Additional political philosophy corpus
+
+## Research Outputs
+
+| Output | Description |
+|--------|-------------|
+| `convergence_heatmap.png` | 12 life themes × 13 Western schools alignment matrix |
+| `radar_alignment.png` | Radar chart comparing top 6 schools across all themes |
+| `embedding_space.png` | UMAP visualization of Gita + Western philosophy embedding space |
+| `author_alignment.png` | Top 15 individual philosophers ranked by alignment |
+| `convergent_pairs.csv` | Highest-similarity East-West quote pairs with full context |
+| `significance_tests.csv` | Welch's t-test results with Cohen's d effect sizes |
+
+## License
+
+This project is for research and educational purposes.
